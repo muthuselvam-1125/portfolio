@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <LenisWrapper>
       <Navbar />
-      <main className="bg-zinc-950 min-h-screen">
+      <main className="min-h-screen">
         <Hero />
         <Welcome />
         <Portfolio />

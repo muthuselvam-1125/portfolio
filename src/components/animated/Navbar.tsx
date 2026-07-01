@@ -8,49 +8,21 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
-  const linksRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
+    { name: "Blog", href: "#blog" },
     { name: "Projects", href: "#projects" },
-    { name: "Skills", href: "#skills" },
-    { name: "Certificates", href: "#certificates" },
     { name: "About", href: "#about" },
     { name: "Contact", href: "#contact" },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    // GSAP Intro Animation
-    const ctx = gsap.context(() => {
-      gsap.from(logoRef.current, {
-        x: -50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        delay: 0.2
-      });
-      
-      if (linksRef.current) {
-        gsap.from(linksRef.current.children, {
-          y: -20,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          delay: 0.3
-        });
-      }
-    });
-    return () => ctx.revert();
   }, []);
 
   useEffect(() => {
@@ -58,15 +30,15 @@ export default function Navbar() {
       gsap.to(mobileMenuRef.current, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.5,
-        ease: "power3.out"
+        duration: 0.3,
+        ease: "power2.out"
       });
     } else {
       gsap.to(mobileMenuRef.current, {
         autoAlpha: 0,
-        y: -20,
-        duration: 0.4,
-        ease: "power3.in"
+        y: -10,
+        duration: 0.2,
+        ease: "power2.in"
       });
     }
   }, [isOpen]);
@@ -75,47 +47,45 @@ export default function Navbar() {
     <>
       <nav
         ref={navRef}
-        className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-          scrolled ? "bg-zinc-950/80 backdrop-blur-3xl py-4 shadow-[0_4px_30px_rgba(0,0,0,0.1)] border-b border-white/5" : "bg-transparent py-6"
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+          scrolled ? "bg-white/90 backdrop-blur-md py-4 shadow-sm" : "bg-transparent py-6"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
           {/* Logo */}
-          <div 
-            ref={logoRef}
-            className="text-2xl font-black tracking-tighter text-white cursor-pointer hover:text-yellow-400 transition-colors duration-300 drop-shadow-[0_0_15px_rgba(250,204,21,0)] hover:drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]"
-          >
-            Muthu Selvam
+          <div className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+             <div className="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center">
+                <span className="text-white text-xs">M</span>
+             </div>
+             Muthu Selvam
           </div>
 
           {/* Desktop Links */}
-          <div ref={linksRef} className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-white/80 hover:text-yellow-400 font-medium text-sm uppercase tracking-wider relative group transition-colors duration-300"
+                className="text-zinc-500 hover:text-zinc-900 font-medium text-sm transition-colors duration-200"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=muthuselvam948958@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-2.5 rounded-full bg-white text-zinc-950 font-bold uppercase tracking-wider text-sm hover:bg-yellow-400 hover:scale-105 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.4)]"
-            >
-              Hire Me
-            </a>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-4">
+             {/* Toggle switch placeholder */}
+             <div className="w-12 h-6 bg-zinc-200 rounded-full p-1 cursor-pointer">
+                 <div className="w-4 h-4 bg-white rounded-full shadow-sm"></div>
+             </div>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white hover:text-yellow-400 transition-colors z-[60]"
+            className="md:hidden text-zinc-900 hover:text-zinc-600 transition-colors z-[60]"
           >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
@@ -123,28 +93,19 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       <div 
         ref={mobileMenuRef}
-        className="fixed inset-0 bg-zinc-950/95 backdrop-blur-3xl z-40 flex flex-col items-center justify-center invisible opacity-0"
+        className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center invisible opacity-0"
       >
-        <div className="flex flex-col items-center gap-8 text-3xl font-black uppercase tracking-widest">
+        <div className="flex flex-col items-center gap-6 text-2xl font-semibold">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-white hover:text-yellow-400 transition-colors"
+              className="text-zinc-800 hover:text-orange-500 transition-colors"
             >
               {link.name}
             </a>
           ))}
-          <a
-             href="https://mail.google.com/mail/?view=cm&fs=1&to=muthuselvam948958@gmail.com"
-             target="_blank"
-             rel="noopener noreferrer"
-             onClick={() => setIsOpen(false)}
-             className="mt-8 px-10 py-4 rounded-full bg-yellow-400 text-zinc-950 text-xl hover:scale-105 transition-transform duration-300"
-          >
-            Hire Me
-          </a>
         </div>
       </div>
     </>

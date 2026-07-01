@@ -32,6 +32,16 @@ export default function Certificates() {
       url: "https://www.linkedin.com/posts/muthu-selvam-m-575219390_happy-to-share-that-ive-successfully-completed-activity-7405866607123562496-avtt?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGAj6OkBw5siJbavt97iQSWtbNQO-ReT6oQ",
       description: "Cloud fundamentals and systems engineering certification.",
     },
+    {
+      name: "Internship Certificate",
+      issuer: "Professional Experience",
+      icon: "business_center",
+      color: "from-emerald-500/20 to-teal-500/20",
+      borderColor: "hover:border-emerald-500/50",
+      iconColor: "text-emerald-400",
+      url: "https://www.linkedin.com/posts/muthu-selvam-m-575219390_internship-learning-careergrowth-activity-7475465464761139200-DxQI?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGAj6OkBw5siJbavt97iQSWtbNQO-ReT6oQ",
+      description: "Professional internship focusing on career growth and applied learning.",
+    },
   ];
 
   return (
@@ -47,7 +57,7 @@ export default function Certificates() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {certifications.map((cert, i) => (
           <div
             key={i}

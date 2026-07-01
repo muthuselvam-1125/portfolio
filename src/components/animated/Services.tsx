@@ -1,77 +1,64 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Code2, Server, Database, Wrench } from "lucide-react";
+import { Monitor, PenTool, Database, Layout } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Services() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [activeBg, setActiveBg] = useState("#0a0a0a");
+  const textRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
 
-  const skillsData = [
+  const servicesData = [
     {
-      title: "Frontend Development",
-      tag: "Client-Side",
-      color: "#3b82f6", // Blue
-      Icon: Code2,
-      description: "HTML/CSS, JavaScript, TypeScript, Angular, React.",
+      title: "Frontend\nWeb Developer",
+      Icon: Monitor,
+      description: "I build modern and responsive user interfaces that provide seamless user experiences.",
     },
     {
-      title: "Backend Systems",
-      tag: "Server-Side",
-      color: "#8b5cf6", // Purple
-      Icon: Server,
-      description: "C, Python (Django,flask), Java, REST APIs architecture.",
+      title: "UI/UX\nDesigner",
+      Icon: PenTool,
+      description: "I create intuitive, visually appealing designs with a focus on user-centered principles.",
     },
     {
-      title: "Database Architecture",
-      tag: "Data",
-      color: "#10b981", // Green
+      title: "Backend\nArchitecture",
       Icon: Database,
-      description: "PostgreSQL, MySQL, PL/SQL, Query Optimization.",
+      description: "Designing robust server-side systems and efficient database structures.",
     },
     {
-      title: "Dev Tools & Deployment",
-      tag: "Infrastructure",
-      color: "#f59e0b", // Amber
-      Icon: Wrench,
-      description: "Oracle APEX, Git, GitHub, Postman.",
+      title: "Responsive\nLayouts",
+      Icon: Layout,
+      description: "Ensuring applications look perfect across all devices and screen sizes.",
     }
   ];
 
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-
     const ctx = gsap.context(() => {
-      // Background color transition on scroll
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top center",
-        end: "bottom center",
-        onUpdate: (self) => {
-          const progress = self.progress;
-          const idx = Math.min(Math.floor(progress * skillsData.length), skillsData.length - 1);
-          if (skillsData[idx]) {
-            setActiveBg(skillsData[idx].color + '15');
-          }
+      // Intro animations
+      gsap.from(textRef.current, {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
         }
       });
 
-      // Simple staggered fade up for cards
-      if (!isMobile) {
-        gsap.from(".skill-card", {
-          y: 100,
+      if (cardsRef.current) {
+        gsap.from(cardsRef.current.children, {
+          y: 60,
           opacity: 0,
+          stagger: 0.1,
           duration: 0.8,
-          stagger: 0.2,
           ease: "power3.out",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: "top 75%",
+            start: "top 70%",
           }
         });
       }
@@ -83,96 +70,38 @@ export default function Services() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen py-24 flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000"
-      style={{ backgroundColor: activeBg }}
-      id="skills"
+      className="relative w-full bg-white py-20 px-6 md:px-12"
+      id="services"
     >
-      {/* Background Typography */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <h2 className="text-[18vw] font-black text-transparent [-webkit-text-stroke:2px_rgba(255,255,255,0.05)] tracking-tighter uppercase whitespace-nowrap">
-          MASTERY
-        </h2>
-      </div>
-
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center pt-24 md:pt-0">
-
-        <div className="text-center mb-16 relative z-10 w-full">
-          <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight">Technical Mastery</h2>
-          <p className="text-zinc-400 mt-4 text-lg font-medium">Tools and technologies I use to build robust solutions</p>
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 md:gap-8">
+        
+        {/* Left Column: Heading */}
+        <div ref={textRef} className="w-full md:w-1/3 flex flex-col gap-4">
+          <p className="text-orange-400 font-medium text-sm">Services</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 leading-tight pr-8">
+            Best solution to boost your project and business
+          </h2>
+          <p className="text-zinc-500 text-sm leading-relaxed mt-2">
+            Do you have problems with your web app or business? I will help you solve your business problems by providing web and mobile app solutions.
+          </p>
         </div>
 
-        {/* Desktop Grid Layout */}
-        <div className="hidden md:grid w-full max-w-7xl mx-auto grid-cols-2 lg:grid-cols-4 gap-6 px-6">
-          {skillsData.map((skill, idx) => (
+        {/* Right Column: Cards */}
+        <div ref={cardsRef} className="w-full md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {servicesData.map((service, idx) => (
             <div
               key={idx}
-              className="skill-card w-full h-[400px] rounded-[30px] bg-zinc-900/60 backdrop-blur-2xl border border-white/10 shadow-2xl p-8 flex flex-col justify-between group overflow-hidden"
+              className="bg-white border border-zinc-200 rounded-3xl p-8 hover:shadow-lg hover:border-transparent transition-all duration-300 flex flex-col"
             >
-              {/* Card Background Glow */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-700 blur-3xl -z-10"
-                style={{ backgroundColor: skill.color }}
-              ></div>
-
-              <div>
-                <div className="flex justify-between items-start mb-8">
-                  <div
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
-                    style={{ backgroundColor: skill.color + '30', color: skill.color }}
-                  >
-                    <skill.Icon size={32} />
-                  </div>
-                  <span
-                    className="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border"
-                    style={{ borderColor: skill.color + '50', color: skill.color }}
-                  >
-                    {skill.tag}
-                  </span>
-                </div>
-
-                <h3 className="text-3xl font-black text-white mb-4 leading-tight">
-                  {skill.title}
-                </h3>
-                <p className="text-zinc-400 text-lg font-medium leading-relaxed">
-                  {skill.description}
-                </p>
+              <div className="w-12 h-12 bg-zinc-100 rounded-2xl flex items-center justify-center text-zinc-700 mb-8">
+                <service.Icon size={24} />
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile Swipeable Carousel */}
-        <div className="md:hidden w-full flex overflow-x-auto snap-x snap-mandatory gap-6 pb-12 px-6 no-scrollbar">
-          {skillsData.map((skill, idx) => (
-            <div
-              key={idx}
-              className="min-w-[85vw] h-[450px] snap-center bg-zinc-900/80 backdrop-blur-xl rounded-[30px] border border-white/10 p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl"
-            >
-              <div
-                className="absolute top-0 right-0 w-48 h-48 blur-3xl -z-10 opacity-20 rounded-full"
-                style={{ backgroundColor: skill.color }}
-              ></div>
-
-              <div>
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: skill.color + '30', color: skill.color }}
-                >
-                  <skill.Icon size={28} />
-                </div>
-                <h3 className="text-2xl font-black text-white mb-4">
-                  {skill.title}
-                </h3>
-                <p className="text-zinc-400 font-medium">
-                  {skill.description}
-                </p>
-              </div>
-              <div
-                className="w-fit px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border"
-                style={{ borderColor: skill.color + '50', color: skill.color }}
-              >
-                {skill.tag}
-              </div>
+              <h3 className="text-xl font-bold text-zinc-900 mb-4 whitespace-pre-line leading-tight">
+                {service.title}
+              </h3>
+              <p className="text-zinc-500 text-sm leading-relaxed mt-auto">
+                {service.description}
+              </p>
             </div>
           ))}
         </div>
