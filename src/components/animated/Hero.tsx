@@ -13,7 +13,6 @@ export default function Hero() {
   const textLeftRef = useRef<HTMLDivElement>(null);
   const textRightRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -43,14 +42,6 @@ export default function Hero() {
         ease: "power3.out",
         delay: 0.4
       });
-
-      gsap.from(boxRef.current, {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        delay: 0.8
-      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -59,19 +50,45 @@ export default function Hero() {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center overflow-hidden bg-white pt-32 pb-20"
+      className="relative flex flex-col items-center overflow-hidden bg-white dark:bg-[#09090b] pt-28 md:pt-32 pb-12 md:pb-16 transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 w-full relative z-10">
         
         {/* Top 3-Column Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start relative z-20">
+        <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr_1fr] gap-8 lg:gap-10 items-start relative z-20">
           
           {/* Left: Name and Socials */}
-          <div ref={textLeftRef} className="flex flex-col gap-8 md:mt-20">
-            <div>
-              <p className="text-zinc-500 font-medium text-lg mb-2">Hi, I am</p>
-              <h1 className="text-5xl md:text-6xl font-black text-zinc-900 tracking-tight">
-                Muthu<br/>Selvam
+          <div ref={textLeftRef} className="min-w-0 w-full flex flex-col gap-8 md:mt-12">
+            <div className="w-full">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#17171A] border border-zinc-800 w-fit mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#F0C414]"></span>
+                <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#F0C414]">
+                  FULL STACK DEVELOPER
+                </span>
+              </div>
+
+              <h1 className="font-sans font-black uppercase tracking-tight leading-[0.95] select-none">
+                <span className="block text-4xl sm:text-5xl md:text-[2.6rem] lg:text-[3.35rem] xl:text-6xl text-zinc-900 dark:text-white mb-1 transition-colors duration-300">
+                  HELLO, I&apos;M
+                </span>
+                <span
+                  className="block text-4xl sm:text-5xl md:text-[2.6rem] lg:text-[3.35rem] xl:text-6xl text-transparent"
+                  style={{
+                    WebkitTextFillColor: "transparent",
+                    WebkitTextStroke: "2px #F0C414",
+                  }}
+                >
+                  MUTHU
+                </span>
+                <span
+                  className="block text-4xl sm:text-5xl md:text-[2.6rem] lg:text-[3.35rem] xl:text-6xl text-transparent"
+                  style={{
+                    WebkitTextFillColor: "transparent",
+                    WebkitTextStroke: "2px #F0C414",
+                  }}
+                >
+                  SELVAM
+                </span>
               </h1>
             </div>
             
@@ -87,7 +104,7 @@ export default function Hero() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-icon w-10 h-10 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all duration-300"
+                  className="social-icon w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-zinc-900 dark:hover:bg-[#F0C414] hover:text-white dark:hover:text-zinc-950 hover:border-zinc-900 dark:hover:border-[#F0C414] transition-all duration-300"
                 >
                   <social.Icon size={18} />
                 </a>
@@ -111,53 +128,16 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: Role and Buttons */}
-          <div ref={textRightRef} className="flex flex-col gap-6 md:mt-20 md:items-end text-left md:text-right">
-            <h2 className="text-2xl font-bold text-zinc-900 max-w-[250px]">
-              Full Stack Developer based in India.
-            </h2>
-            <p className="text-zinc-500 text-sm leading-relaxed max-w-[280px]">
-              I design and develop modern, scalable, and high-performance websites from frontend to backend with precision and enterprise-grade reliability.
+          {/* Right: Bio */}
+          <div ref={textRightRef} className="min-w-0 flex flex-col justify-center gap-6 md:mt-24 md:ml-auto w-full max-w-[360px] text-left">
+            <p className="text-slate-700 dark:text-zinc-300 text-base md:text-[17px] leading-relaxed font-medium transition-colors duration-300">
+              I build modern, scalable, and{" "}
+              <span className="whitespace-nowrap">high-performance</span> web
+              applications—crafting responsive frontends and reliable backends
+              with clean architecture.
             </p>
-            
-            <div className="flex gap-4 mt-2">
-              <a href="#contact" className="px-6 py-3 bg-orange-500 text-white rounded-full font-medium hover:bg-orange-600 transition-colors">
-                Hire Me
-              </a>
-              <a href="#" className="px-6 py-3 border border-zinc-200 text-zinc-700 rounded-full font-medium hover:bg-zinc-50 transition-colors flex items-center gap-2">
-                Download CV
-              </a>
-            </div>
           </div>
 
-        </div>
-
-        {/* Bottom Box: Why hire me */}
-        <div ref={boxRef} className="mt-20 md:-mt-10 relative z-30 w-full max-w-5xl mx-auto bg-[#31333E] rounded-3xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center gap-12 shadow-2xl">
-          <div className="w-full md:w-1/2 flex justify-center">
-            {/* Placeholder for illustration */}
-            <div className="w-full max-w-[300px] aspect-square bg-white rounded-full flex items-center justify-center p-8 relative">
-              <div className="absolute inset-0 bg-white rounded-full blur-xl opacity-20"></div>
-              {/* Using a simple placeholder text for illustration since we don't have the exact vector */}
-              <p className="text-zinc-800 text-xl font-bold text-center z-10">Illustration Here</p>
-            </div>
-          </div>
-          
-          <div className="w-full md:w-1/2 flex flex-col gap-4">
-            <p className="text-orange-400 font-medium text-sm">About</p>
-            <h3 className="text-3xl font-bold leading-tight">
-              Why hire me for your next project?
-            </h3>
-            <div className="text-zinc-300 text-sm leading-relaxed space-y-4 mt-4">
-              <p>
-                I work with a solid background in Web and Mobile Apps development as a software engineer in India.
-                I help clients to solve their business problems on the web/mobile app.
-              </p>
-              <p>
-                I have a principle that "clean code is maintainable code". I believe clean code helps a good deal of complexity and thoroughness. I feel very subject to complex and hard to solve problems.
-              </p>
-            </div>
-          </div>
         </div>
 
       </div>

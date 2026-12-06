@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,10 +65,8 @@ export default function Contact() {
         {/* Social Icons */}
         <div className="flex flex-wrap justify-center gap-6 mb-16 contact-elem">
           {[
-            { name: "WhatsApp", icon: FaWhatsapp, link: "https://wa.me/917695973074" },
             { name: "LinkedIn", icon: FaLinkedin, link: "https://www.linkedin.com/in/muthu-selvam-m-575219390/?skipRedirect=true" },
             { name: "GitHub", icon: FaGithub, link: "https://github.com/muthuselvam-1125" },
-            { name: "Instagram", icon: FaInstagram, link: "#" },
           ].map((social, idx) => (
             <a
               key={idx}

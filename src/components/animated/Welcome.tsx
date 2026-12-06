@@ -46,14 +46,14 @@ export default function Welcome() {
   return (
     <section 
       ref={containerRef}
-      className="relative min-h-[150vh] bg-zinc-950 flex flex-col items-center overflow-hidden pt-32 pb-32"
+      className="relative bg-zinc-950 flex flex-col items-center overflow-hidden py-14 md:py-20"
       id="about"
     >
       {/* Background Noise Texture */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }}></div>
 
       {/* Massive Welcome Text */}
-      <div className="relative w-full flex flex-col items-center justify-center h-[60vh] z-10" ref={textRef}>
+      <div className="relative w-full flex flex-col items-center justify-center py-8 md:py-12 z-10" ref={textRef}>
         <div className="welcome-text text-center space-y-4">
           <h2 className="text-[15vw] md:text-[12vw] font-black uppercase text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.1)] leading-none tracking-tighter mix-blend-difference">
             WELCOME

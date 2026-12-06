@@ -3,7 +3,6 @@ import LenisWrapper from "@/components/LenisWrapper";
 import Navbar from "@/components/animated/Navbar";
 import Hero from "@/components/animated/Hero";
 import Welcome from "@/components/animated/Welcome";
-import Portfolio from "@/components/animated/Portfolio";
 import Projects from "@/components/animated/Projects";
 import Services from "@/components/animated/Services";
 import Certificates from "@/components/animated/Certificates";
@@ -17,7 +16,6 @@ export default function Home() {
       <main className="min-h-screen">
         <Hero />
         <Welcome />
-        <Portfolio />
         <Projects />
         <Services />
         <Certificates />

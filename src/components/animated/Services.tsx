@@ -1,111 +1,121 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Monitor, PenTool, Database, Layout } from "lucide-react";
+import React from "react";
+import { Code2, Server, Database, Wrench } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
+interface MasteryCard {
+  badge: string;
+  title: string;
+  description: string;
+  Icon: React.ComponentType<{ size?: number }>;
+  cardClass: string;
+  iconBoxClass: string;
+  badgeClass: string;
+}
+
+const masteryCards: MasteryCard[] = [
+  {
+    badge: "CLIENT-SIDE",
+    title: "Frontend\nDevelopment",
+    description:
+      "HTML/CSS, JavaScript, TypeScript, Angular, React, Next.js.",
+    Icon: Code2,
+    cardClass:
+      "bg-white dark:bg-[#13131b] border-zinc-200 dark:border-white/10 hover:border-blue-400/50 dark:hover:border-blue-500/40",
+    iconBoxClass:
+      "bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400",
+    badgeClass:
+      "border-blue-500/30 text-blue-600 dark:text-blue-400 bg-blue-500/5",
+  },
+  {
+    badge: "SERVER-SIDE",
+    title: "Backend\nSystems",
+    description:
+      "C, Python (Django, Flask), Java, REST APIs architecture.",
+    Icon: Server,
+    cardClass:
+      "bg-gradient-to-br from-violet-50 via-white to-indigo-50/70 dark:from-[#1d1633] dark:via-[#141122] dark:to-[#111018] border-violet-200 dark:border-violet-500/25 hover:border-violet-400/60 dark:hover:border-violet-400/50",
+    iconBoxClass:
+      "bg-violet-500/15 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400",
+    badgeClass:
+      "border-violet-500/30 text-violet-600 dark:text-violet-300 bg-violet-500/10",
+  },
+  {
+    badge: "DATA",
+    title: "Database\nArchitecture",
+    description: "PostgreSQL, MySQL, PL/SQL, Query Optimization.",
+    Icon: Database,
+    cardClass:
+      "bg-white dark:bg-[#13131b] border-zinc-200 dark:border-white/10 hover:border-emerald-400/50 dark:hover:border-emerald-500/40",
+    iconBoxClass:
+      "bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+    badgeClass:
+      "border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/5",
+  },
+  {
+    badge: "INFRASTRUCTURE",
+    title: "Dev Tools &\nDeployment",
+    description: "Oracle APEX, Git, GitHub, Postman.",
+    Icon: Wrench,
+    cardClass:
+      "bg-white dark:bg-[#13131b] border-zinc-200 dark:border-white/10 hover:border-amber-400/50 dark:hover:border-amber-500/40",
+    iconBoxClass:
+      "bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400",
+    badgeClass:
+      "border-amber-500/30 text-amber-600 dark:text-amber-400 bg-amber-500/5",
+  },
+];
 
 export default function Services() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-
-  const servicesData = [
-    {
-      title: "Frontend\nWeb Developer",
-      Icon: Monitor,
-      description: "I build modern and responsive user interfaces that provide seamless user experiences.",
-    },
-    {
-      title: "UI/UX\nDesigner",
-      Icon: PenTool,
-      description: "I create intuitive, visually appealing designs with a focus on user-centered principles.",
-    },
-    {
-      title: "Backend\nArchitecture",
-      Icon: Database,
-      description: "Designing robust server-side systems and efficient database structures.",
-    },
-    {
-      title: "Responsive\nLayouts",
-      Icon: Layout,
-      description: "Ensuring applications look perfect across all devices and screen sizes.",
-    }
-  ];
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Intro animations
-      gsap.from(textRef.current, {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-        }
-      });
-
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          y: 60,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 70%",
-          }
-        });
-      }
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={containerRef}
-      className="relative w-full bg-white py-20 px-6 md:px-12"
       id="services"
+      className="relative w-full bg-[#fafafa] dark:bg-[#0b0b12] py-24 md:py-28 px-6 sm:px-8 md:px-12 overflow-hidden transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 md:gap-8">
-        
-        {/* Left Column: Heading */}
-        <div ref={textRef} className="w-full md:w-1/3 flex flex-col gap-4">
-          <p className="text-orange-400 font-medium text-sm">Services</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 leading-tight pr-8">
-            Best solution to boost your project and business
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Centered Header */}
+        <div className="text-center mb-14 md:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-zinc-900 dark:text-white transition-colors duration-300">
+            Technical Mastery
           </h2>
-          <p className="text-zinc-500 text-sm leading-relaxed mt-2">
-            Do you have problems with your web app or business? I will help you solve your business problems by providing web and mobile app solutions.
+          <p className="text-slate-600 dark:text-zinc-400 text-sm sm:text-base mt-3 max-w-xl mx-auto transition-colors duration-300">
+            Tools and technologies I use to build robust solutions
           </p>
         </div>
 
-        {/* Right Column: Cards */}
-        <div ref={cardsRef} className="w-full md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {servicesData.map((service, idx) => (
+        {/* 4-Card Technical Mastery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {masteryCards.map((card) => (
             <div
-              key={idx}
-              className="bg-white border border-zinc-200 rounded-3xl p-8 hover:shadow-lg hover:border-transparent transition-all duration-300 flex flex-col"
+              key={card.badge}
+              className={`rounded-3xl border px-8 py-10 min-h-[340px] flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-black/40 ${card.cardClass}`}
             >
-              <div className="w-12 h-12 bg-zinc-100 rounded-2xl flex items-center justify-center text-zinc-700 mb-8">
-                <service.Icon size={24} />
+              {/* Top Row: Icon & Category Pill */}
+              <div className="flex items-start justify-between gap-3">
+                <div
+                  className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${card.iconBoxClass}`}
+                >
+                  <card.Icon size={26} />
+                </div>
+                <span
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border ${card.badgeClass}`}
+                >
+                  {card.badge}
+                </span>
               </div>
-              <h3 className="text-xl font-bold text-zinc-900 mb-4 whitespace-pre-line leading-tight">
-                {service.title}
-              </h3>
-              <p className="text-zinc-500 text-sm leading-relaxed mt-auto">
-                {service.description}
-              </p>
+
+              {/* Title & Technologies */}
+              <div className="mt-8">
+                <h3 className="text-2xl font-black text-zinc-900 dark:text-white whitespace-pre-line leading-tight mb-4 transition-colors duration-300">
+                  {card.title}
+                </h3>
+                <p className="text-slate-600 dark:text-zinc-400 text-base leading-relaxed transition-colors duration-300">
+                  {card.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

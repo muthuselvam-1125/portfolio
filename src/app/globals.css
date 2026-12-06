@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-outline: #e5e7eb;
   --color-on-surface: #111827;
@@ -156,6 +158,68 @@ body {
   color: #111827;
   overflow-x: hidden;
   font-family: var(--font-sans), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth Dark Mode Support Across Site */
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+html.dark body {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+html.dark main > section.bg-white:not(:first-child),
+html.dark main > section[class*="bg-[#f7f6f2]"] {
+  background-color: #09090b !important;
+  color: #f4f4f5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark main > section.bg-white:not(:first-child) .bg-white,
+html.dark main > section[class*="bg-[#f7f6f2]"] .bg-white {
+  background-color: #141418 !important;
+}
+
+html.dark main > section.bg-white:not(:first-child) .bg-zinc-100,
+html.dark main > section[class*="bg-[#f7f6f2]"] .bg-zinc-100 {
+  background-color: #1e1e24 !important;
+}
+
+html.dark main > section.bg-white:not(:first-child) .border-zinc-200,
+html.dark main > section[class*="bg-[#f7f6f2]"] .border-zinc-200 {
+  border-color: #27272a !important;
+}
+
+html.dark main > section.bg-white:not(:first-child) .text-zinc-900,
+html.dark main > section[class*="bg-[#f7f6f2]"] .text-zinc-900 {
+  color: #f4f4f5 !important;
+}
+
+html.dark main > section.bg-white:not(:first-child) .text-zinc-600,
+html.dark main > section[class*="bg-[#f7f6f2]"] .text-zinc-600,
+html.dark main > section.bg-white:not(:first-child) .text-zinc-500,
+html.dark main > section[class*="bg-[#f7f6f2]"] .text-zinc-500 {
+  color: #a1a1aa !important;
+}
+
+html.dark main > section[class*="bg-[#f7f6f2]"] .bg-text {
+  color: rgba(255, 255, 255, 0.04) !important;
 }
 
 .material-symbols-outlined {
@@ -166,9 +230,6 @@ body {
 }
 
 /* Smooth Scrolling disabled for Lenis */
-html {
-  scroll-behavior: auto;
-}
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
